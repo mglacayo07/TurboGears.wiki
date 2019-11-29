@@ -135,3 +135,4 @@
 <pre><code>
 gridPLUTOexcel.jqGrid('filterToolbar',{stringResult: true,searchOnEnter : false});
 </code></pre>
+**NOTA** no olvidar cambiar gridPLUTOexcel por el ID de su jqgrid
