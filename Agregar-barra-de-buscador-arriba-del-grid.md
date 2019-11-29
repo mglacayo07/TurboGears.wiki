@@ -131,3 +131,7 @@
                 selectedpage=totalPages
         return dict(total=totalPages, page=selectedpage, records=totalRecords, rows=records)
 </code></pre>
+2. Agregar en el jqgrid el siguiente código debajo de los botónes del grid
+<pre><code>
+gridPLUTOexcel.jqGrid('filterToolbar',{stringResult: true,searchOnEnter : false});
+</code></pre>
