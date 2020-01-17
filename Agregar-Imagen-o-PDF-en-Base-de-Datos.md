@@ -1,13 +1,12 @@
-1. Definir en nuestra tabla el campo que será la imagen
+### Paso 1. Definir en nuestra tabla el campo que será la imagen
 <pre><code>
 class TicketFiles(DeclarativeBase):
     __tablename__ = 'ticket_files'
-    id_tconfig = Column(Integer, primary_key=True) #llave primaria
-    module_name = Column(Unicode(40)) #nombre de la imagen
-    data_type = Column(Unicode(10)) #extención del archivo
-    data = Column(LargeBinary(length=(2 ** 32) - 1)) #archivo
+    id_tconfig = Column(Integer, primary_key=True) <b>#Llave primaria</b>
+    data_type = Column(Unicode(10)) <b>#Tipo de la extensión del archivo</b>
+    data = Column(LargeBinary(length=(2 ** 32) - 1)) <b>#archivo</b>
 </code></pre>
-2. Crear Formulario donde se subira el archivo
+### Paso 2. Crear Formulario donde se subirá el archivo
 <pre><code>
 < form id="addFileTicketFormVenus">
     < input hidden type="text" id="ticket_id" value='${id}' >
@@ -35,14 +34,14 @@ class TicketFiles(DeclarativeBase):
         < /table>
     < /fieldset>
 < /form></code></pre>
-3. Crear en python el endpoint que llamará el formulario
+### Paso 3. Crear en python el endpoint que llamará el formulario
 <pre><code>
     @expose('json')
     def addFile(self, **kw):      
         dialogtemplate = render_template(kw, "mako", 'pythonvenus.templates.tickets.forms.add_file')
         return dict(dialogtemplate=dialogtemplate)
 </code></pre>
-4. Crear el Botón en el jqgrid que abrirá el Dialogo
+### Paso 4. Crear el Botón en el jqgrid que abrirá el Dialogo
 <pre><code>
                 grid.navButtonAdd(grid_pager,
                 {
@@ -55,9 +54,9 @@ class TicketFiles(DeclarativeBase):
                     }
                 });
 </code></pre>
-7. Poner el div en el cual se creara el dialogo arriba de la tabla del jqgrid
+### Paso 5. Poner el div en el cual se creara el dialogo arriba de la tabla del jqgrid
 <pre><code>< div id="dialogTicketVenus4" title="${_('Close Ticket')}"></div></code></pre>
-6. Crear la función que abrirá el dialogo con el formulario
+### Paso 6. Crear la función que abrirá el dialogo con el formulario
 <pre><code>
     function addFileVenusTicket(rowID) {
                 $.ajax({
@@ -118,9 +117,8 @@ class TicketFiles(DeclarativeBase):
                         });
                     ContDialog.dialog( "open" );
             }</code></pre>
-7. Crear en endpoint donde se guardara la imagen
+### Paso 7. Crear en endpoint donde se guardara la imagen
 <pre><code>
-
     @expose('json')
     def saveFile(self, **kw):
         if kw["image"] == "undefined":
@@ -131,15 +129,13 @@ class TicketFiles(DeclarativeBase):
         fileitem = kw["image"]
         if fileitem.file:
             fileName = fileitem.filename
-            if fileName.find(".png") > 0 or fileName.find(".jpeg") > 0 or fileName.find(".jpg") > 0 or fileName.find(".doc") > 0 or fileName.find(".PDF") > 0 or fileName.find(".pdf") > 0:
+            if fileName.find(".png") > 0 or fileName.find(".jpeg") > 0 or fileName.find(".jpg") > 0 or fileName.find(".doc") > 0 or fileName.find(".PDF") > 0 or fileName.find(".DOC") > 0 or fileName.find(".pdf") > 0:
                 ftyoe = ""
                 if fileName.find(".png") > 0 or fileName.find(".jpeg") > 0 or fileName.find(".jpg") > 0:
                     ftyoe = "image"
-                if fileName.find(".doc") > 0:
+                if fileName.find(".doc") > 0 or fileName.find(".DOC") > 0:
                     ftyoe = "doc"
-                if fileName.find(".pdf") > 0:
-                    ftyoe = "pdf"
-                if fileName.find(".PDF") > 0:
+                if fileName.find(".pdf") > 0 or fileName.find(".PDF") > 0:
                     ftyoe = "pdf"
                 image = TicketFiles()
                 image.module_name = kw['name']
