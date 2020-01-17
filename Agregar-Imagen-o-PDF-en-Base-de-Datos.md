@@ -147,3 +147,6 @@ class TicketFiles(DeclarativeBase):
                 return dict(error="Archivo obligatorio de tipo PNG, JPEG, DOC, PDF")
         return dict(error="ok")
 </code></pre>
+
+### EXTRA
+Si quiere saber cómo leer un archivo guardado en la base de datos [click aquí](https://github.com/dwimLacayo/pythonTurbogears/wiki/4.-Visualizar-una-imagen-desde-la-base-de-datos)
