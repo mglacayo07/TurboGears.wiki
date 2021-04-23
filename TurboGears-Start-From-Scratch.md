@@ -150,7 +150,6 @@ gearbox serve -c production.ini --stop-daemon
 # Preview
 ![https://github.com/mglacayo07/TurboGears/blob/master/img/tg2.3.png](https://github.com/mglacayo07/TurboGears/blob/master/img/tg2.3.png)
 
-User: manager
-Password: managepass
+User: manager<br>Password: managepass
 
 Empty Project: [[here]](https://github.com/mglacayo07/empty)
