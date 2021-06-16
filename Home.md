@@ -5,3 +5,4 @@
 3. Add image or PDF to Data Base [[here](https://github.com/dwimLacayo/pythonTurbogears/wiki/Agregar-Imagen-o-PDF-en-Base-de-Datos)]
 4. Add and Edit in the same form [[here](https://github.com/dwimLacayo/pythonTurbogears/wiki/Usar-mismo-Formulario-para-Editar-y-Agregar)]
 5. Read file from data base to view[[here](https://github.com/dwimLacayo/pythonTurbogears/wiki/4.-Visualizar-una-imagen-desde-la-base-de-datos)]
+5. Base 64 String [[here](https://github.com/mglacayo07/TurboGears/wiki/6.-Base64-String-to-Bytes)]
