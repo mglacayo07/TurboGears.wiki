@@ -128,16 +128,55 @@ Install virtualenvwrapper
 Edit ~/.bashrc
 <pre>
 export WORKON_HOME=/home/wsgi/public_wsgi/.virtualenvs
-export VIRTUALENVWRAPPER_PYTHON=/home/wsgi/Python-3.5.2/bin/python3
+export VIRTUALENVWRAPPER_PYTHON=/home/wsgi/Python-3.8.10/bin/python3
 export PROJECT_HOME=$HOME/Devel
 export p3=`which python3`
-source /home/wsgi/Python-3.5.2/bin/virtualenvwrapper.sh</pre>
-<pre></pre>
-<pre></pre>
-<pre></pre>
-<pre></pre>
-<pre></pre>
-<pre></pre>
+source /home/wsgi/Python-3.8.10/bin/virtualenvwrapper.sh
+</pre>
+Logout and login
+# MySQL Install
+<pre>
+sudo apt-get -y install mysql-server
+# pick user root password
+sudo apt-get -y install mysql-client
+</pre>
+Dev for MySQL
+<pre>sudo apt-get install libmysqlclient-dev
+</pre>
+mysql -u root -p
+<pre>
+CREATE USER 'myuser'@'localhost' IDENTIFIED BY 'mypassword';
+GRANT ALL PRIVILEGES ON * . * TO 'myuser'@'localhost';
+</pre>
+mysql -u myuser -p
+<pre>create database databasename
+</pre>
+# Create virtual environment
+<pre>mkvirtualenv --no-site-packages --python=$p3 tg2env
+pip3 install tg.devtools mysqlclient
+pip3 uninstall webob
+pip3 install webob==1.7.4
+pip3 install nose
+pip3 install coverage
+</pre>
+Installing Haproxy Ubuntu 20.04 install
+<pre>
+sudo apt-get update
+sudo add-apt-repository ppa:certbot/certbot
+sudo apt-get update
+sudo apt-get install certbot 
+sudo certbot certonly --standalone -d dudewhereismy.mx -d www.dudewhereismy.mx -d sun.dudewhereismy.mx -d pluto.dudewhereismy.mx -d venus.dudewhereismy.mx -d mercury.dudewhereismy.mx -d earth.dudewhereismy.mx -d cygnus.dudewhereismy.mx -d stomp.dudewhereismy.mx -d cerberus.dudewhereismy.mx -d orion.dudewhereismy.mx -d jupiter.dudewhereismy.mx -d mars.dudewhereismy.mx
+sudo mkdir -p /etc/haproxy/certs
+DOMAIN='dudewhereismy.mx' sudo -E bash -c 'cat /etc/letsencrypt/live/$DOMAIN/fullchain.pem /etc/letsencrypt/live/$DOMAIN/privkey.pem > /etc/haproxy/certs/$DOMAIN.pem'
+# Certs for RabbitMQ
+mkdir /home/wsgi/certs
+sudo cp /home/wsgi/Python-3.5.2/lib/python3.5/site-packages/pip/_vendor/certifi/cacert.pem  /home/wsgi/certs/.
+sudo cp /etc/letsencrypt/live/dudewhereismy.mx/cert.pem /home/wsgi/certs/.
+sudo cp /etc/letsencrypt/live/dudewhereismy.mx/privkey.pem /home/wsgi/certs/.
+sudo chmod -R go-rwx /etc/haproxy/certs
+sudo apt-get install haproxy
+sudo vim /etc/haproxy/haproxy.cfg
+</pre>
 <pre></pre>
 <pre></pre>
 <pre></pre>
