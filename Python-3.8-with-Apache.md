@@ -88,9 +88,9 @@ sudo apt-get install libtool
 Compiling mod_wsgi
 <pre>mkdir ~/mod_wsgi_src
 cd ~/mod_wsgi_src 
-wget https://github.com/GrahamDumpleton/mod_wsgi/archive/4.6.4.tar.gz
-tar xvzf 4.6.4.tar.gz 
-cd mod_wsgi-4.6.4/
+wget https://github.com/GrahamDumpleton/mod_wsgi/archive/4.9.0.tar.gz
+tar xvzf 4.9.0.tar.gz 
+cd mod_wsgi-4.9.0/
 ./configure --with-python=/home/wsgi/Python-3.8.10/bin/python3
 make 
 sudo service apache2 stop   
@@ -99,6 +99,57 @@ cd src/server/.libs/
 sudo cp mod_wsgi.so /usr/lib/apache2/modules/.
 sudo chmod 644 /usr/lib/apache2/modules/mod_wsgi.so
 </pre>
+Validate library
+<pre>ldd mod_wsgi.so
+</pre>
+Check the date of the new library
+<pre>
+export LD_LIBRARY_PATH=""
+cd /usr/lib/apache2/modules
+ldd mod_wsgi.so
+</pre>
+One line must say:
+<pre>libpython3.8.so.1.0 => /home/wsgi/Python-3.8.10/lib/libpython3.8.so.1.0 (0x00007fe4b10ed000)</pre>
+If everything ok, logout and login then:
+<pre>sudo service apache2 start
+</pre>
+# Upgrade pip and install virtualenv
+<pre>pip3 install --upgrade pip
+pip3 install virtualenv
+</pre>
+Creating local directory to hold files
+<pre>mkdir ~/public_wsgi
+cd ~/public_wsgi
+sudo chgrp -R www-data /home/wsgi/public_wsgi/
+sudo chmod -R g+rwxs /home/wsgi/public_wsgi/</pre>
+Install virtualenvwrapper
+<pre>pip3 install virtualenvwrapper
+</pre>
+Edit ~/.bashrc
+<pre>
+export WORKON_HOME=/home/wsgi/public_wsgi/.virtualenvs
+export VIRTUALENVWRAPPER_PYTHON=/home/wsgi/Python-3.5.2/bin/python3
+export PROJECT_HOME=$HOME/Devel
+export p3=`which python3`
+source /home/wsgi/Python-3.5.2/bin/virtualenvwrapper.sh</pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
+<pre></pre>
 <pre></pre>
 <pre></pre>
 <pre></pre>
