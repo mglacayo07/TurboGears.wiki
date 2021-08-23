@@ -1,0 +1,36 @@
+Resize with the window
+<pre>
+$(window).on("resize", function () {
+     var $grid= $("#jgGridID"), newWidth = $gridRetiredDevice.closest(".ui-jqgrid").parent().width();
+     $grid.jqGrid("setGridWidth", newWidth, true);
+});
+</pre>
+Reload Grid
+<pre>
+$('#jgGridID').trigger('reloadGrid');
+</pre>
+Add Row
+<pre>
+var ids = jQuery("#jgGridID").jqGrid('getDataIDs');
+var array = [{id:ids.length+1,column_name:field_name,data:field_data}];
+jQuery("#jgGridID").jqGrid('addRowData',ids.length+1,array[0]);
+</pre>
+Get data from selected IDs multiple grid
+<pre>
+var grid = $("#jgGridID");
+var selectedIDs = grid.getGridParam("selarrrow");
+for (var i = 0; i < selectedIDs.length; i++) {
+     rowData = grid.jqGrid("getLocalRow", selectedIDs[i]);
+     fields = rowData.id;
+}
+</pre>
+Add top filter bar
+<pre>
+$("#jgGridID").jqGrid('filterToolbar',{stringResult: true,searchOnEnter : false});
+</pre>
+Delete row
+<pre>
+var gr = $("#jgGridID").jqGrid('getGridParam','selrow');
+if( gr != null ) $("#jgGridID").jqGrid('delGridRow',gr,{reloadAfterSubmit:false});
+else $.alert("No rows are selected",{autoclose:true,type:'warning',title:false});
+</pre>
