@@ -7,3 +7,4 @@
 5. Read file from data base to view[[here](https://github.com/dwimLacayo/pythonTurbogears/wiki/4.-Visualizar-una-imagen-desde-la-base-de-datos)]
 6. Base 64 String [[here](https://github.com/mglacayo07/TurboGears/wiki/6.-Base64-String-to-Bytes)]
 7. DBSession Query [[here](https://github.com/mglacayo07/TurboGears/wiki/DBSession-Query)]
+8. jqgrid view [[here](https://github.com/mglacayo07/TurboGears/wiki/jqgrid-view)]
