@@ -8,3 +8,4 @@
 6. Base 64 String [[here](https://github.com/mglacayo07/TurboGears/wiki/6.-Base64-String-to-Bytes)]
 7. DBSession Query [[here](https://github.com/mglacayo07/TurboGears/wiki/DBSession-Query)]
 8. jqgrid view [[here](https://github.com/mglacayo07/TurboGears/wiki/jqgrid-view)]
+9. JavaScript [[here](https://github.com/mglacayo07/TurboGears/wiki/JavaScript)]
