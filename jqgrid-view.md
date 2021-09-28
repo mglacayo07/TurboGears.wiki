@@ -52,3 +52,8 @@ Reset Selection
 <pre>
 $("#jgGridID").jqGrid("resetSelection");
 </pre>
+</pre>
+Reload jqGrid loaded by json
+<pre>
+$("#jgGridID").setGridParam({datatype:'json', page:1}).trigger('reloadGrid');
+</pre>
