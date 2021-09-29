@@ -9,3 +9,4 @@
 7. DBSession Query [[here](https://github.com/mglacayo07/TurboGears/wiki/DBSession-Query)]
 8. jqgrid view [[here](https://github.com/mglacayo07/TurboGears/wiki/jqgrid-view)]
 9. JavaScript [[here](https://github.com/mglacayo07/TurboGears/wiki/JavaScript)]
+10. Babel [[here](https://turbogears.org/1.0/docs/GenshiInternationalizationWithBabel.html)]
