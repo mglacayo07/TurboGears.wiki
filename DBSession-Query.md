@@ -16,6 +16,12 @@ handler = DBSession.query(Table).filter(Table.param.like("PARAM%")).all()  # Beg
 handler = DBSession.query(Table).filter(Table.param.like("%PARAM")).all()  # Finish with
 </pre>
 
+Order by
+<pre>
+handler = DBSession.query(Table).order_by(Table.param.asc()).all() # Acending
+handler = DBSession.query(Table).order_by(Table.param.desc()).all() # Descending
+</pre>
+
 Diferent
 <pre>
 handler = DBSession.query(Table).filter(Table.param != 1).all()
